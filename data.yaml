@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 3
+names: ['acuminata', 'adansonii', 'esqueleto']
+
+roboflow:
+  workspace: universitas-sumatera-utara-8dy2x
+  project: klasifikasi-monstera
+  version: 2
+  license: Public Domain
+  url: https://universe.roboflow.com/universitas-sumatera-utara-8dy2x/klasifikasi-monstera/dataset/2
