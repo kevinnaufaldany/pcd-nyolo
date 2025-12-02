@@ -12,24 +12,11 @@ if __name__ == "__main__":
     data_path = Path("dataset/segmented")
     train_path = data_path / "train"
     val_path = data_path / "val"
-    valid_path = data_path / "valid"
     
     print("\n" + "="*80)
     print("YOLO CLASSIFICATION TRAINING - WINDOWS")
     print("="*80)
-    
-    # Copy valid to val if needed
-    if not val_path.exists() or len(list(val_path.rglob("*.jpg"))) == 0:
-        print("Setting up validation folder...")
-        val_path.mkdir(exist_ok=True, parents=True)
         
-        for class_dir in valid_path.iterdir():
-            if class_dir.is_dir():
-                val_class_dir = val_path / class_dir.name
-                val_class_dir.mkdir(exist_ok=True)
-                for img in class_dir.glob("*.jpg"):
-                    shutil.copy2(img, val_class_dir)
-    
     train_count = len(list(train_path.rglob("*.jpg")))
     val_count = len(list(val_path.rglob("*.jpg")))
     

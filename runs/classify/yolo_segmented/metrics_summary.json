@@ -1,0 +1,13 @@
+{
+  "top1_accuracy": 1.0,
+  "top5_accuracy": 1.0,
+  "train_images": 1165,
+  "val_images": 293,
+  "classes": [
+    "Acuminata",
+    "Adansonii",
+    "Esqueleto"
+  ],
+  "model": "yolov8n-cls",
+  "dataset": "segmented"
+}

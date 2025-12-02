@@ -77,7 +77,7 @@ def create_segmented_images():
     # Initialize processor
     processor = SegmentationProcessor()
     
-    # Using existing train/valid/test structure
+    # Using existing train/valid structure
     root_path = Path('.')
     output_path = Path('dataset') / 'segmented_images_classification'
     
@@ -91,8 +91,8 @@ def create_segmented_images():
         'Esqueleto': 2
     }
     
-    # Create output structure: output_path/train/class_name, output_path/val/class_name
-    for split in ['train', 'valid', 'test']:
+    # Create output structure: output_path/train/class_name, output_path/valid/class_name
+    for split in ['train', 'valid']:
         for class_name in CLASS_NAMES:
             (output_path / split / class_name).mkdir(parents=True, exist_ok=True)
     
@@ -107,10 +107,10 @@ def create_segmented_images():
     print("  5. Bitwise AND")
     print("  6. Result: hanya objek (background = black)")
     print(f"\nClass Names: {CLASS_NAMES}")
-    print(f"\nUsing dataset structure: train/valid/test")
+    print(f"\nUsing dataset structure: train/valid")
     print("=" * 80)
     
-    for split in ['train', 'valid', 'test']:
+    for split in ['train', 'valid']:
         labels_dir = root_path / split / 'labels'
         images_dir = root_path / split / 'images'
         output_split_dir = output_path / split
@@ -208,9 +208,6 @@ def create_segmented_images():
     print(f"  {output_path}/valid/Acuminata/")
     print(f"  {output_path}/valid/Adansonii/")
     print(f"  {output_path}/valid/Esqueleto/")
-    print(f"  {output_path}/test/Acuminata/")
-    print(f"  {output_path}/test/Adansonii/")
-    print(f"  {output_path}/test/Esqueleto/")
     print("\nReady for classification training!")
     print("=" * 80)
 
