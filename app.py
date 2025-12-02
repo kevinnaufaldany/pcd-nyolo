@@ -188,7 +188,7 @@ st.markdown("""
 
 # ==================== SIDEBAR ====================
 with st.sidebar:
-    st.image("https://img.icons8.com/color/96/monstera-leaf.png", width=80)
+    st.image("side.jpg", width=80)
     st.title("🌿 Menu")
     
     menu = st.radio(
